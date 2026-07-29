@@ -1,0 +1,76 @@
+.vehicle-feature-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tile-gap, 1rem);
+  padding: var(--tile-padding, 1.5rem);
+  background-color: var(--tile-bg, #fff);
+  border-radius: var(--tile-radius, 0);
+  border: var(--tile-border, none);
+
+  &__icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: var(--tile-icon-align, flex-start);
+  }
+
+  &__icon {
+    width: var(--tile-icon-size, 3rem);
+    height: var(--tile-icon-size, 3rem);
+    object-fit: contain;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--tile-title-size, 1.25rem);
+    font-weight: var(--tile-title-weight, 600);
+    color: var(--tile-title-color, inherit);
+    line-height: 1.2;
+  }
+
+  &__description {
+    margin: 0;
+    font-size: var(--tile-description-size, 0.9375rem);
+    color: var(--tile-description-color, inherit);
+    line-height: 1.5;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: var(--tile-cta-margin-top, 0.5rem);
+    font-size: var(--tile-cta-size, 0.875rem);
+    font-weight: var(--tile-cta-weight, 600);
+    color: var(--tile-cta-color, inherit);
+    text-decoration: var(--tile-cta-decoration, underline);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--tile-cta-hover-color, var(--tile-cta-color, inherit));
+      text-decoration: none;
+      outline-offset: 2px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--tile-focus-ring-color, currentColor);
+    }
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

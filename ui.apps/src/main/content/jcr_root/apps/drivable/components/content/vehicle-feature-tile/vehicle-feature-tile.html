@@ -1,0 +1,47 @@
+<!--
+    Vehicle Feature Tile component.
+-->
+<sly data-sly-use.model="com.client.core.models.VehicleFeatureTile"
+     data-sly-use.template="core/wcm/components/commons/v1/templates.html"/>
+
+<sly data-sly-call="${template.placeholder @ isEmpty=!model.title}"/>
+
+<article class="vehicle-feature-tile ${model.themeClass @ context='attribute'}"
+         data-component="vehicle-feature-tile"
+         data-sly-test="${model.title}">
+
+    <div class="vehicle-feature-tile__icon-wrapper" data-sly-test="${model.iconPath}">
+        <img class="vehicle-feature-tile__icon"
+             src="${model.iconPath @ context='uri'}"
+             alt=""
+             aria-hidden="true"
+             loading="lazy"
+             data-sly-test="${!model.iconAltOverride}"/>
+
+        <img class="vehicle-feature-tile__icon vehicle-feature-tile__icon--informational"
+             src="${model.iconPath @ context='uri'}"
+             alt="${model.iconAltOverride @ context='attribute'}"
+             loading="lazy"
+             data-sly-test="${model.iconAltOverride}"/>
+    </div>
+
+    <div class="vehicle-feature-tile__body">
+        <h3 class="vehicle-feature-tile__title">${model.title @ context='text'}</h3>
+
+        <p class="vehicle-feature-tile__description"
+           data-sly-test="${model.description}">
+            ${model.description @ context='text'}
+        </p>
+
+        <sly data-sly-test="${model.CTAValid}">
+            <a class="vehicle-feature-tile__cta"
+               href="${model.ctaUrl @ context='uri'}"
+               target="${'_blank' @ condition=model.ctaNewWindow, context='attribute'}"
+               rel="${'noopener noreferrer' @ condition=model.ctaNewWindow, context='attribute'}">
+                ${model.ctaLabel @ context='text'}
+                <span class="sr-only"
+                      data-sly-test="${model.ctaNewWindow}">(opens in a new tab)</span>
+            </a>
+        </sly>
+    </div>
+</article>

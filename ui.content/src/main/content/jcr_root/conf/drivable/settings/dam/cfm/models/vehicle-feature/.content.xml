@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Content Fragment Model: Vehicle Feature
+    Path: /conf/drivable/settings/dam/cfm/models/vehicle-feature
+
+    Used by the headless delivery path to expose Vehicle Feature Tile data as
+    structured content fragments. The field set mirrors the component dialog so
+    the same authored data drives both the WCM component and the headless API.
+
+    Persisted GraphQL queries that consume this model are defined in the sibling
+    graphql-queries.graphql file.
+-->
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+          xmlns:dam="http://www.day.com/dam/1.0"
+    jcr:primaryType="dam:ContentFragmentModel"
+    jcr:title="Vehicle Feature"
+    dam:status="enabled">
+
+    <model
+        jcr:primaryType="nt:unstructured"
+        dam:modelVersion="2">
+
+        <elements jcr:primaryType="nt:unstructured">
+
+            <!--
+                title — single-line text, required.
+                Maps directly to VehicleFeatureTile#getTitle().
+            -->
+            <title
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Title"
+                cfm:type="text-single"
+                cfm:name="title"
+                cfm:required="{Boolean}true"
+                cfm:translatable="{Boolean}true"
+                cfm:maxLength="{Long}80"
+                cfm:description="Feature display name, e.g. All-Wheel Drive"/>
+
+            <!--
+                description — multi-line plain text, optional.
+                Maps to VehicleFeatureTile#getDescription().
+            -->
+            <description
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Description"
+                cfm:type="text-multi"
+                cfm:name="description"
+                cfm:required="{Boolean}false"
+                cfm:translatable="{Boolean}true"
+                cfm:description="Short feature description (max 300 characters)"/>
+
+            <!--
+                iconPath — DAM asset path.
+                The GraphQL consumer resolves this to a delivery URL via the
+                AEM Assets HTTP API or the _dynamicUrl / _publishUrl fields
+                available on ContentReference in the generated schema.
+            -->
+            <iconPath
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Icon Path"
+                cfm:type="content-reference"
+                cfm:name="iconPath"
+                cfm:required="{Boolean}false"
+                cfm:description="DAM path to the feature icon SVG, e.g. /content/dam/brand-a/icons/awd.svg"
+                cfm:rootPath="/content/dam"/>
+
+            <!--
+                ctaLabel / ctaUrl — optional CTA pair.
+                Both must be populated for a link to render; the same rule is
+                enforced by VehicleFeatureTile#isCTAValid() in the WCM model.
+            -->
+            <ctaLabel
+                jcr:primaryType="nt:unstructured"
+                jcr:title="CTA Label"
+                cfm:type="text-single"
+                cfm:name="ctaLabel"
+                cfm:required="{Boolean}false"
+                cfm:maxLength="{Long}50"
+                cfm:description="Call-to-action link text, e.g. Learn More"/>
+
+            <ctaUrl
+                jcr:primaryType="nt:unstructured"
+                jcr:title="CTA URL"
+                cfm:type="text-single"
+                cfm:name="ctaUrl"
+                cfm:required="{Boolean}false"
+                cfm:description="Target page path or absolute external URL"/>
+
+            <!--
+                brand — enumeration, required.
+                Drives the CSS theme class and clientlib selection in headless
+                consumers the same way the template-path convention does in the
+                WCM component.
+            -->
+            <brand
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Brand"
+                cfm:type="enumeration"
+                cfm:name="brand"
+                cfm:required="{Boolean}true"
+                cfm:valueType="string"
+                cfm:enumerationValues="[brand-a,brand-b,brand-c,brand-d]"
+                cfm:description="Brand this feature belongs to"/>
+
+            <!--
+                vehicleModel — URL-safe slug used as the primary filter key in
+                the vehicleFeaturesByModel GraphQL query.
+            -->
+            <vehicleModel
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Vehicle Model Slug"
+                cfm:type="text-single"
+                cfm:name="vehicleModel"
+                cfm:required="{Boolean}true"
+                cfm:description="URL-safe slug for the vehicle model, e.g. explorer-2025"
+                cfm:regex="[a-z0-9-]+"/>
+
+        </elements>
+    </model>
+
+</jcr:root>

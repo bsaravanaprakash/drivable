@@ -1,0 +1,72 @@
+# Vehicle Feature — Persisted GraphQL Queries
+#
+# These queries target the VehicleFeature Content Fragment Model defined in the
+# sibling .content.xml file.
+#
+# Deployment: register as AEM persisted queries under
+#   /conf/drivable/settings/graphql/persistedQueries/
+# using the AEM GraphQL CLI or the Admin API before use. Ad-hoc execution is
+# blocked by default in AEM as a Cloud Service.
+#
+# Schema field names are generated from the CF model element names (camelCase).
+# ContentReference fields (iconPath) expose _publishUrl and _dynamicUrl for
+# delivery-tier URL resolution.
+
+# ---------------------------------------------------------------------------
+# Query 1: List all Vehicle Features for a given vehicle model slug, with an
+#          optional brand filter. $brand may be omitted (null) to return
+#          features across all brands for the model.
+#
+# Example persisted query name: drivable/vehicle-features-by-model
+# ---------------------------------------------------------------------------
+query vehicleFeaturesByModel($vehicleModel: String!, $brand: String) {
+  vehicleFeatureList(
+    filter: {
+      vehicleModel: { _expressions: [{ value: $vehicleModel }] }
+      brand: { _expressions: [{ value: $brand, _apply: AT_LEAST_ONCE }] }
+    }
+    _locale: "en"
+  ) {
+    items {
+      _path
+      title
+      description {
+        plaintext
+      }
+      iconPath {
+        _publishUrl
+        _dynamicUrl
+      }
+      ctaLabel
+      ctaUrl
+      brand
+      vehicleModel
+    }
+  }
+}
+
+# ---------------------------------------------------------------------------
+# Query 2: Fetch a single Vehicle Feature fragment by its JCR path. Used for
+#          direct CF path references from page components or preview endpoints.
+#
+# Example persisted query name: drivable/vehicle-feature-by-path
+# ---------------------------------------------------------------------------
+query vehicleFeatureByPath($path: String!) {
+  vehicleFeatureByPath(_path: $path) {
+    item {
+      _path
+      title
+      description {
+        plaintext
+      }
+      iconPath {
+        _publishUrl
+        _dynamicUrl
+      }
+      ctaLabel
+      ctaUrl
+      brand
+      vehicleModel
+    }
+  }
+}

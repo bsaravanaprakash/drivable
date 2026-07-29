@@ -1,0 +1,42 @@
+{
+  "jcr:primaryType": "sling:OrderedFolder",
+  "full-tile": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "drivable/components/content/vehicle-feature-tile",
+    "title": "All-Wheel Drive",
+    "description": "Dynamic torque control across all four wheels.",
+    "iconPath": "/content/dam/brand-a/icons/awd.svg",
+    "ctaLabel": "Learn More",
+    "ctaUrl": "/content/brand-a/en/technology/awd.html",
+    "ctaNewWindow": false,
+    "iconAltOverride": ""
+  },
+  "no-cta-tile": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "drivable/components/content/vehicle-feature-tile",
+    "title": "Hybrid Powertrain",
+    "description": "Seamless transition between electric and combustion modes."
+  },
+  "new-window-tile": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "drivable/components/content/vehicle-feature-tile",
+    "title": "Panoramic Sunroof",
+    "description": "Full-width glass roof with UV protection.",
+    "ctaLabel": "Explore",
+    "ctaUrl": "/content/brand-b/en/features/sunroof.html",
+    "ctaNewWindow": true
+  },
+  "informational-icon-tile": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "drivable/components/content/vehicle-feature-tile",
+    "title": "All-Wheel Drive",
+    "iconPath": "/content/dam/brand-a/icons/awd.svg",
+    "iconAltOverride": "AWD icon indicating all-wheel drive capability"
+  },
+  "no-icon-tile": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "drivable/components/content/vehicle-feature-tile",
+    "title": "Adaptive Cruise Control",
+    "description": "Maintains safe distance from the vehicle ahead."
+  }
+}

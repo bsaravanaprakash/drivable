@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/apps/drivable/clientlibs"/>
+    <filter root="/apps/drivable/components"/>
+    <filter root="/apps/drivable/i18n"/>
+</workspaceFilter>

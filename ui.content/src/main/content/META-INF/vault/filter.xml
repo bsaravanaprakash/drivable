@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/drivable" mode="merge"/>
+    <filter root="/content/drivable" mode="merge"/>
+    <filter root="/content/dam/drivable" mode="merge">
+        <exclude pattern="/content/dam/drivable(/.*)?"/>
+        <include pattern="/content/dam/drivable/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/drivable/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/drivable" mode="merge"/>
+</workspaceFilter>
